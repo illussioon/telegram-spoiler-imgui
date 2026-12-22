@@ -68,6 +68,16 @@ int main() {
         Scene s;s.run();s.run();
         CHECK(s.a.hi.y-s.a.lo.y>s.b.hi.y-s.b.lo.y); // actually wrapped
         CHECK(s.a.verts.size()>0 && s.a.ink(s.style.text)==0 && s.hidden.verts.empty());
+        // With default styling an empty space between particles must show the
+        // host surface, not a hard-coded button-colored rectangle. Turn dust
+        // off to isolate the backing layer; hidden glyphs must stay omitted.
+        const ts::Style defaults=s.style;
+        s.style.dust=0;s.run();
+        CHECK(s.a.verts.empty() && !s.a.clicked);
+        // Existing integrations can still specify a tinted backing.
+        s.style.cover=IM_COL32(55,93,119,169);s.run();
+        CHECK(s.a.ink(s.style.cover)>0 && s.a.ink(s.style.text)==0);
+        s.style=defaults;s.run();
         const auto animated=s.a;s.run(.1f);CHECK(!s.a.identical(animated));
         s.style.reduced_motion=true;s.run();const auto before=s.a;s.run(.1f);
         CHECK(s.a.identical(before));s.style.reduced_motion=false;

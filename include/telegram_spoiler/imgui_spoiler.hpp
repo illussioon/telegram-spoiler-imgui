@@ -4,7 +4,7 @@
 
 namespace tg::spoiler {
 struct Style {
-    ImU32 cover = IM_COL32(55, 94, 122, 220);
+    ImU32 cover = IM_COL32(0, 0, 0, 0); // no line fill; particles sit on the caller's background
     ImU32 dust  = IM_COL32(212, 232, 242, 245);
     ImU32 text  = 0; // inherit ImGuiCol_Text when zero
     float duration = 0.42f; // seconds; zero = instant

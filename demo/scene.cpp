@@ -69,7 +69,7 @@ void draw() {
     ImGui::PushFont(body);
     at(textx,y+67);
     tg::spoiler::Style style;
-    style.cover=C(55,93,119);style.dust=C(206,230,238);style.text=ink;
+    style.dust=C(206,230,238);style.text=ink;
     style.duration=slow?2.2f:.60f;style.reduced_motion=reduced;
     tg::spoiler::Text("##message-secret",secret,state,style,available);
     auto lo=ImGui::GetItemRectMin(),hi=ImGui::GetItemRectMax();bounds={lo.x,lo.y,hi.x,hi.y};

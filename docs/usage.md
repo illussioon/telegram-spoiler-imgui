@@ -20,7 +20,8 @@ bool activated = tg::spoiler::Text(id, text, state, style, wrap_width);
 
 ```cpp
 tg::spoiler::Style s;
-s.cover = IM_COL32(48, 83, 108, 255);
+// По умолчанию между частицами виден фон сообщения. Для отдельной плашки:
+// s.cover = IM_COL32(48, 83, 108, 255);
 s.dust  = IM_COL32(213, 235, 242, 240);
 s.text  = 0;       // наследовать ImGuiCol_Text
 s.duration = .55f; // секунды
